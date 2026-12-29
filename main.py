@@ -19,6 +19,9 @@ client = AsyncOpenAI(
     base_url="https://openrouter.ai/api/v1"
 )
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+
 class MeetingRequest(BaseModel):
     text: str
 
