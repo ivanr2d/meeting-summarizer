@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Итоги встречи — AI-ассистент</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-badge">AI</span>
+                <h1>Итоги встречи</h1>
+            </div>
+            <p class="subtitle">Вставьте расшифровку созвона — получите главное и список задач за пару секунд</p>
+        </header>
+
+        <main class="workspace">
+            <!-- Левая колонка: Ввод -->
+            <section class="card input-card">
+                <div class="card-header">
+                    <label for="transcript" class="card-title">Текст встречи</label>
+                    <div class="header-actions">
+                        <button type="button" id="exampleBtn" class="btn-ghost">Вставить пример</button>
+                        <button type="button" id="clearBtn" class="btn-ghost hidden">Очистить</button>
+                    </div>
+                </div>
+
+                <textarea 
+                    id="transcript" 
+                    placeholder="Например: Договорились выпустить первую версию в пятницу. Аня подготовит макет, Борис проверит форму..."
+                    rows="12"
+                ></textarea>
+
+                <!-- Сообщение об ошибке валидации или сервера -->
+                <div id="errorBox" class="alert alert-error hidden" role="alert">
+                    <span id="errorText"></span>
+                    <button type="button" id="retryBtn" class="btn-retry hidden">Повторить</button>
+                </div>
+
+                <div class="card-footer">
+                    <span id="charCount" class="char-count">0 символов</span>
+                    <button type="button" id="submitBtn" class="btn-primary">
+                        <span id="btnText">Сформировать резюме</span>
+                        <span id="btnSpinner" class="spinner hidden"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Правая колонка: Результат -->
+            <section class="card result-card">
+                <!-- Пустое состояние -->
+                <div id="emptyState" class="state-placeholder">
+                    <div class="placeholder-icon">📝</div>
+                    <h3>Здесь появятся итоги</h3>
+                    <p>Вставьте текст слева и нажмите «Сформировать резюме», чтобы выделить договорённости и задачи.</p>
+                </div>
+
+                <!-- Состояние загрузки -->
+                <div id="loadingState" class="state-placeholder hidden">
+                    <div class="loader-pulse"></div>
+                    <h3>Анализируем разговор...</h3>
+                    <p>Выделяем ключевые решения, ответственных и сроки</p>
+                </div>
+
+                <!-- Готовый результат -->
+                <div id="resultContent" class="result-content hidden">
+                    <div class="result-block">
+                        <div class="block-header">
+                            <h2>Резюме встречи</h2>
+                            <button type="button" id="copyBtn" class="btn-ghost">Скопировать всё</button>
+                        </div>
+                        <p id="summaryText" class="summary-text"></p>
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="result-block">
+                        <h2>Задачи</h2>
+                        <ul id="tasksList" class="tasks-list"></ul>
+                        <div id="noTasksMessage" class="no-tasks hidden">
+                            На этой встрече конкретные задачи не обсуждались.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
